@@ -1,0 +1,1052 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AramYatra – Travel Peacefully, Travel India</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Hind:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --saffron: #E8651A;
+      --saffron-light: #F5A25A;
+      --gold: #D4A017;
+      --cream: #FDF6EC;
+      --deep-teal: #1A4D5A;
+      --teal: #2E7D8A;
+      --teal-light: #4AABB8;
+      --brown: #5C3D1E;
+      --text-dark: #2C1A0E;
+      --text-mid: #5C4A35;
+      --text-light: #8B7355;
+      --white: #FFFFFF;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Hind', sans-serif;
+      background: var(--cream);
+      color: var(--text-dark);
+      overflow-x: hidden;
+    }
+
+    /* ---- NAV ---- */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 18px 60px;
+      background: rgba(253,246,236,0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(212,160,23,0.2);
+      animation: fadeDown 0.8s ease both;
+    }
+    @keyframes fadeDown { from { opacity:0; transform:translateY(-20px); } to { opacity:1; transform:translateY(0); } }
+
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--saffron);
+      letter-spacing: 0.5px;
+    }
+    .logo span { color: var(--deep-teal); }
+
+    .nav-links { display: flex; gap: 36px; list-style: none; }
+    .nav-links a {
+      font-size: 15px; font-weight: 500;
+      color: var(--text-mid);
+      text-decoration: none;
+      letter-spacing: 0.3px;
+      transition: color 0.3s;
+    }
+    .nav-links a:hover { color: var(--saffron); }
+
+    .nav-cta {
+      background: var(--saffron);
+      color: white;
+      padding: 10px 24px;
+      border-radius: 30px;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background 0.3s, transform 0.2s;
+      box-shadow: 0 4px 16px rgba(232,101,26,0.3);
+    }
+    .nav-cta:hover { background: var(--brown); transform: translateY(-2px); }
+
+    /* ---- HERO ---- */
+    .hero {
+      min-height: 100vh;
+      background: linear-gradient(160deg, #FDF0DF 0%, #F8E8C8 40%, #E8F4F6 100%);
+      display: flex; align-items: center;
+      position: relative; overflow: hidden;
+      padding: 120px 60px 80px;
+    }
+
+    /* Decorative mandala-inspired circle */
+    .hero::before {
+      content: '';
+      position: absolute; right: -100px; top: 50%; transform: translateY(-50%);
+      width: 650px; height: 650px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(212,160,23,0.12) 0%, rgba(232,101,26,0.08) 50%, transparent 70%);
+      border: 2px solid rgba(212,160,23,0.15);
+      animation: rotateSlow 30s linear infinite;
+    }
+    .hero::after {
+      content: '';
+      position: absolute; right: 50px; top: 50%; transform: translateY(-50%);
+      width: 400px; height: 400px;
+      border-radius: 50%;
+      border: 1.5px dashed rgba(232,101,26,0.2);
+      animation: rotateSlow 20s linear infinite reverse;
+    }
+    @keyframes rotateSlow { from { transform: translateY(-50%) rotate(0deg); } to { transform: translateY(-50%) rotate(360deg); } }
+
+    /* Floating dots */
+    .dot {
+      position: absolute; border-radius: 50%;
+      animation: floatDot 6s ease-in-out infinite;
+    }
+    .dot-1 { width: 12px; height: 12px; background: var(--saffron); opacity: 0.4; top: 20%; left: 15%; animation-delay: 0s; }
+    .dot-2 { width: 8px; height: 8px; background: var(--gold); opacity: 0.5; top: 60%; left: 8%; animation-delay: 2s; }
+    .dot-3 { width: 16px; height: 16px; background: var(--teal); opacity: 0.25; top: 35%; left: 50%; animation-delay: 1s; }
+    .dot-4 { width: 10px; height: 10px; background: var(--saffron-light); opacity: 0.4; top: 75%; left: 35%; animation-delay: 3s; }
+    @keyframes floatDot {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-18px); }
+    }
+
+    .hero-content {
+      position: relative; z-index: 2;
+      max-width: 620px;
+      animation: fadeUp 1s ease 0.3s both;
+    }
+    @keyframes fadeUp { from { opacity:0; transform:translateY(30px); } to { opacity:1; transform:translateY(0); } }
+
+    .hero-tag {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(232,101,26,0.1);
+      border: 1px solid rgba(232,101,26,0.25);
+      color: var(--saffron);
+      font-size: 13px; font-weight: 600;
+      padding: 6px 16px; border-radius: 20px;
+      margin-bottom: 24px; letter-spacing: 0.5px;
+    }
+    .hero-tag::before { content: '🕊️'; font-size: 15px; }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(40px, 5vw, 68px);
+      font-weight: 700;
+      line-height: 1.1;
+      color: var(--text-dark);
+      margin-bottom: 20px;
+    }
+    .hero h1 em {
+      font-style: italic;
+      color: var(--saffron);
+    }
+
+    .hero-subtitle {
+      font-size: 18px; font-weight: 300;
+      color: var(--text-mid);
+      line-height: 1.7;
+      margin-bottom: 36px;
+      max-width: 520px;
+    }
+
+    .hero-actions { display: flex; gap: 16px; flex-wrap: wrap; }
+
+    .btn-primary {
+      background: var(--saffron);
+      color: white;
+      padding: 15px 36px;
+      border-radius: 40px;
+      font-size: 16px; font-weight: 600;
+      text-decoration: none;
+      box-shadow: 0 8px 24px rgba(232,101,26,0.35);
+      transition: all 0.3s;
+    }
+    .btn-primary:hover { background: var(--brown); transform: translateY(-3px); box-shadow: 0 12px 30px rgba(232,101,26,0.4); }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--deep-teal);
+      padding: 15px 36px;
+      border-radius: 40px;
+      font-size: 16px; font-weight: 600;
+      text-decoration: none;
+      border: 2px solid var(--deep-teal);
+      transition: all 0.3s;
+    }
+    .btn-secondary:hover { background: var(--deep-teal); color: white; transform: translateY(-3px); }
+
+    .hero-stats {
+      display: flex; gap: 40px; margin-top: 56px;
+    }
+    .stat { text-align: left; }
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 32px; font-weight: 700;
+      color: var(--saffron);
+    }
+    .stat-label { font-size: 13px; color: var(--text-light); font-weight: 500; letter-spacing: 0.3px; margin-top: 2px; }
+
+    /* Hero image side */
+    .hero-visual {
+      position: absolute; right: 60px; top: 50%; transform: translateY(-50%);
+      display: grid; grid-template-columns: 1fr 1fr; gap: 14px;
+      width: 420px;
+      z-index: 2;
+      animation: fadeUp 1s ease 0.6s both;
+    }
+    .hero-img-card {
+      border-radius: 16px; overflow: hidden;
+      box-shadow: 0 12px 40px rgba(0,0,0,0.15);
+      position: relative;
+    }
+    .hero-img-card:nth-child(1) { grid-column: span 2; height: 180px; }
+    .hero-img-card:nth-child(2), .hero-img-card:nth-child(3) { height: 140px; }
+    .img-placeholder {
+      width: 100%; height: 100%;
+      display: flex; align-items: center; justify-content: center;
+      flex-direction: column; gap: 8px;
+      font-size: 36px;
+    }
+    .img-1 { background: linear-gradient(135deg, #D4880A 0%, #E8651A 100%); }
+    .img-2 { background: linear-gradient(135deg, #2E7D8A 0%, #1A4D5A 100%); }
+    .img-3 { background: linear-gradient(135deg, #8B5CF6 0%, #4338CA 60%); }
+    .img-label {
+      font-size: 13px; font-weight: 600; color: white;
+      letter-spacing: 0.5px; text-shadow: 0 1px 3px rgba(0,0,0,0.3);
+    }
+
+    /* ---- SECTION COMMON ---- */
+    section { padding: 90px 60px; }
+
+    .section-eyebrow {
+      font-size: 13px; font-weight: 600; letter-spacing: 2px;
+      text-transform: uppercase; color: var(--saffron);
+      margin-bottom: 12px;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(28px, 3.5vw, 44px);
+      font-weight: 700; line-height: 1.2;
+      color: var(--text-dark);
+      margin-bottom: 16px;
+    }
+    .section-desc {
+      font-size: 17px; color: var(--text-mid);
+      line-height: 1.75; max-width: 560px;
+    }
+
+    /* ---- WHY ARAMYATRA ---- */
+    .why-section { background: var(--white); }
+
+    .why-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 60px; align-items: center; margin-top: 60px;
+    }
+    .feature-cards { display: flex; flex-direction: column; gap: 20px; }
+    .feature-card {
+      display: flex; gap: 18px; align-items: flex-start;
+      background: var(--cream);
+      border-radius: 16px;
+      padding: 22px 24px;
+      border: 1px solid rgba(212,160,23,0.15);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .feature-card:hover { transform: translateX(6px); box-shadow: 0 8px 30px rgba(232,101,26,0.1); }
+    .feature-icon {
+      font-size: 30px; flex-shrink: 0;
+      width: 54px; height: 54px;
+      display: flex; align-items: center; justify-content: center;
+      background: white; border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    }
+    .feature-text h3 {
+      font-size: 17px; font-weight: 600;
+      color: var(--text-dark); margin-bottom: 6px;
+    }
+    .feature-text p { font-size: 14px; color: var(--text-mid); line-height: 1.6; }
+
+    .why-image-side {
+      background: linear-gradient(135deg, var(--deep-teal) 0%, var(--teal) 100%);
+      border-radius: 24px; padding: 48px 40px;
+      color: white; position: relative; overflow: hidden;
+      min-height: 420px; display: flex; flex-direction: column; justify-content: flex-end;
+    }
+    .why-image-side::before {
+      content: '🕌';
+      position: absolute; top: -10px; right: -10px;
+      font-size: 160px; opacity: 0.12; transform: rotate(15deg);
+    }
+    .why-image-side h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 28px; margin-bottom: 12px;
+    }
+    .why-image-side p { font-size: 15px; opacity: 0.85; line-height: 1.7; }
+
+    /* ---- DESTINATIONS ---- */
+    .destinations { background: var(--cream); }
+
+    .dest-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 50px; flex-wrap: wrap; gap: 20px; }
+    .view-all {
+      color: var(--saffron); font-weight: 600; text-decoration: none;
+      font-size: 15px; border-bottom: 2px solid var(--saffron);
+      padding-bottom: 2px; transition: opacity 0.2s;
+    }
+    .view-all:hover { opacity: 0.7; }
+
+    .dest-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+
+    .dest-card {
+      border-radius: 20px; overflow: hidden;
+      background: white;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.35s;
+      cursor: pointer;
+    }
+    .dest-card:hover { transform: translateY(-10px); box-shadow: 0 20px 50px rgba(0,0,0,0.15); }
+
+    .dest-img {
+      height: 200px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 60px;
+      position: relative;
+    }
+    .dest-img-1 { background: linear-gradient(135deg, #FFB347, #FF6B6B); }
+    .dest-img-2 { background: linear-gradient(135deg, #74B9FF, #0984E3); }
+    .dest-img-3 { background: linear-gradient(135deg, #A8E063, #56AB2F); }
+    .dest-img-4 { background: linear-gradient(135deg, #F7971E, #FFD200); }
+    .dest-img-5 { background: linear-gradient(135deg, #FC466B, #3F5EFB); }
+    .dest-img-6 { background: linear-gradient(135deg, #11998E, #38EF7D); }
+
+    .dest-badge {
+      position: absolute; top: 14px; right: 14px;
+      background: white; color: var(--saffron);
+      font-size: 12px; font-weight: 700;
+      padding: 4px 12px; border-radius: 20px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    }
+
+    .dest-info { padding: 22px 22px 24px; }
+    .dest-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px; font-weight: 700;
+      color: var(--text-dark); margin-bottom: 6px;
+    }
+    .dest-state { font-size: 13px; color: var(--text-light); margin-bottom: 12px; }
+    .dest-meta {
+      display: flex; gap: 16px; align-items: center; margin-bottom: 16px;
+    }
+    .dest-meta-item { display: flex; gap: 5px; align-items: center; font-size: 13px; color: var(--text-mid); }
+    .dest-price {
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .price-from { font-size: 12px; color: var(--text-light); }
+    .price-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px; font-weight: 700; color: var(--saffron);
+    }
+    .price-per { font-size: 12px; color: var(--text-light); }
+    .book-btn {
+      background: var(--deep-teal); color: white;
+      padding: 9px 20px; border-radius: 30px;
+      font-size: 13px; font-weight: 600;
+      border: none; cursor: pointer;
+      transition: background 0.3s, transform 0.2s;
+    }
+    .book-btn:hover { background: var(--saffron); transform: scale(1.05); }
+
+    /* ---- PACKAGES ---- */
+    .packages { background: var(--deep-teal); position: relative; overflow: hidden; }
+    .packages::before {
+      content: '';
+      position: absolute; top: -100px; right: -100px;
+      width: 400px; height: 400px; border-radius: 50%;
+      background: rgba(255,255,255,0.03);
+    }
+    .packages .section-title { color: white; }
+    .packages .section-eyebrow { color: var(--saffron-light); }
+    .packages .section-desc { color: rgba(255,255,255,0.7); }
+
+    .pkg-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 50px; }
+
+    .pkg-card {
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 20px; padding: 32px 28px;
+      position: relative; overflow: hidden;
+      transition: transform 0.3s, background 0.3s;
+    }
+    .pkg-card:hover { transform: translateY(-8px); background: rgba(255,255,255,0.12); }
+    .pkg-card.featured {
+      background: white;
+      border-color: var(--gold);
+    }
+    .pkg-card.featured * { color: var(--text-dark) !important; }
+    .pkg-popular {
+      position: absolute; top: 18px; right: 18px;
+      background: var(--saffron); color: white;
+      font-size: 11px; font-weight: 700;
+      padding: 4px 12px; border-radius: 20px; letter-spacing: 0.5px;
+    }
+    .pkg-icon { font-size: 36px; margin-bottom: 18px; }
+    .pkg-name { font-family: 'Playfair Display', serif; font-size: 22px; color: white; font-weight: 700; margin-bottom: 8px; }
+    .pkg-desc { font-size: 14px; color: rgba(255,255,255,0.65); line-height: 1.6; margin-bottom: 20px; }
+    .pkg-features { list-style: none; margin-bottom: 28px; }
+    .pkg-features li {
+      font-size: 14px; color: rgba(255,255,255,0.8);
+      padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.08);
+      display: flex; gap: 10px; align-items: center;
+    }
+    .pkg-features li::before { content: '✓'; color: var(--saffron-light); font-weight: 700; flex-shrink: 0; }
+    .pkg-price-row { display: flex; align-items: baseline; gap: 6px; margin-bottom: 20px; }
+    .pkg-price { font-family: 'Playfair Display', serif; font-size: 34px; font-weight: 700; color: white; }
+    .pkg-price-unit { font-size: 14px; color: rgba(255,255,255,0.6); }
+    .pkg-btn {
+      display: block; text-align: center;
+      background: var(--saffron); color: white;
+      padding: 13px; border-radius: 40px;
+      font-size: 15px; font-weight: 600;
+      text-decoration: none;
+      transition: all 0.3s;
+    }
+    .pkg-btn:hover { background: var(--brown); }
+    .pkg-card.featured .pkg-btn { background: var(--saffron); }
+    .pkg-card.featured .pkg-price { color: var(--saffron) !important; }
+    .pkg-card.featured .pkg-features li { border-bottom-color: rgba(0,0,0,0.08); }
+    .pkg-card.featured .pkg-features li::before { color: var(--saffron) !important; }
+
+    /* ---- TESTIMONIALS ---- */
+    .testimonials { background: var(--white); }
+
+    .testi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 50px; }
+    .testi-card {
+      background: var(--cream);
+      border-radius: 20px; padding: 30px 28px;
+      border-left: 4px solid var(--saffron);
+      transition: transform 0.3s;
+    }
+    .testi-card:hover { transform: translateY(-6px); }
+    .testi-quote { font-size: 36px; color: var(--saffron); margin-bottom: 12px; line-height: 1; }
+    .testi-text { font-size: 15px; color: var(--text-mid); line-height: 1.7; margin-bottom: 20px; font-style: italic; }
+    .testi-author { display: flex; align-items: center; gap: 14px; }
+    .testi-avatar {
+      width: 48px; height: 48px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px; flex-shrink: 0;
+    }
+    .av-1 { background: linear-gradient(135deg, #FFB347, #FF6B6B); }
+    .av-2 { background: linear-gradient(135deg, #74B9FF, #0984E3); }
+    .av-3 { background: linear-gradient(135deg, #A8E063, #56AB2F); }
+    .testi-name { font-size: 15px; font-weight: 600; color: var(--text-dark); }
+    .testi-location { font-size: 12px; color: var(--text-light); margin-top: 2px; }
+    .stars { color: var(--gold); font-size: 13px; letter-spacing: 1px; margin-bottom: 12px; }
+
+    /* ---- SENIOR CARE ---- */
+    .senior-care {
+      background: linear-gradient(135deg, var(--cream) 0%, #FFF5E4 100%);
+      position: relative;
+    }
+    .care-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; margin-top: 50px; }
+    .care-items { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .care-item {
+      background: white;
+      border-radius: 16px; padding: 24px 20px;
+      text-align: center;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+      transition: transform 0.3s;
+    }
+    .care-item:hover { transform: translateY(-5px); }
+    .care-item-icon { font-size: 36px; margin-bottom: 12px; }
+    .care-item h4 { font-size: 15px; font-weight: 600; color: var(--text-dark); margin-bottom: 6px; }
+    .care-item p { font-size: 13px; color: var(--text-mid); line-height: 1.5; }
+
+    
+    .care-list { list-style: none; margin-top: 24px; }
+    .care-list li {
+      display: flex; gap: 14px; align-items: flex-start;
+      padding: 14px 0; border-bottom: 1px solid rgba(212,160,23,0.15);
+    }
+    .care-list-icon { font-size: 22px; flex-shrink: 0; margin-top: 2px; }
+    .care-list-text h4 { font-size: 15px; font-weight: 600; color: var(--text-dark); margin-bottom: 4px; }
+    .care-list-text p { font-size: 13px; color: var(--text-mid); line-height: 1.5; }
+
+    /* ---- CTA ---- */
+    .cta-section {
+      background: linear-gradient(135deg, var(--saffron) 0%, #C45200 100%);
+      text-align: center; padding: 90px 60px;
+      position: relative; overflow: hidden;
+    }
+    .cta-section::before {
+      content: '✈️'; font-size: 200px; opacity: 0.07;
+      position: absolute; top: -30px; left: -30px;
+      transform: rotate(-20deg);
+    }
+    .cta-section h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(28px, 4vw, 50px);
+      color: white; font-weight: 700;
+      margin-bottom: 16px; position: relative; z-index: 1;
+    }
+    .cta-section p {
+      font-size: 18px; color: rgba(255,255,255,0.85);
+      margin-bottom: 40px; max-width: 560px; margin-left: auto; margin-right: auto;
+      line-height: 1.7; position: relative; z-index: 1;
+    }
+    .cta-buttons { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; position: relative; z-index: 1; }
+    .cta-white {
+      background: white; color: var(--saffron);
+      padding: 15px 40px; border-radius: 40px;
+      font-size: 16px; font-weight: 700;
+      text-decoration: none;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+      transition: all 0.3s;
+    }
+    .cta-white:hover { transform: translateY(-3px); box-shadow: 0 12px 30px rgba(0,0,0,0.3); }
+    .cta-outline {
+      background: transparent; color: white;
+      padding: 15px 40px; border-radius: 40px;
+      font-size: 16px; font-weight: 700;
+      text-decoration: none; border: 2px solid white;
+      transition: all 0.3s;
+    }
+    .cta-outline:hover { background: white; color: var(--saffron); transform: translateY(-3px); }
+
+    /* ---- FOOTER ---- */
+    footer {
+      background: var(--text-dark);
+      color: rgba(255,255,255,0.65);
+      padding: 60px 60px 30px;
+    }
+    .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; margin-bottom: 50px; }
+    .footer-brand .logo { color: var(--saffron-light); font-size: 24px; }
+    .footer-brand p { font-size: 14px; line-height: 1.7; margin-top: 14px; max-width: 260px; }
+    .footer-col h4 { color: white; font-size: 15px; font-weight: 600; margin-bottom: 18px; }
+    .footer-col ul { list-style: none; }
+    .footer-col ul li { margin-bottom: 10px; }
+    .footer-col ul a { color: rgba(255,255,255,0.55); text-decoration: none; font-size: 14px; transition: color 0.3s; }
+    .footer-col ul a:hover { color: var(--saffron-light); }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.1);
+      padding-top: 24px;
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 12px;
+    }
+    .footer-bottom p { font-size: 13px; }
+    .footer-socials { display: flex; gap: 14px; }
+    .social-btn {
+      width: 36px; height: 36px; border-radius: 50%;
+      background: rgba(255,255,255,0.1);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 16px; text-decoration: none;
+      transition: background 0.3s;
+    }
+    .social-btn:hover { background: var(--saffron); }
+
+    /* ---- TRUST BAR ---- */
+    .trust-bar {
+      background: var(--white); padding: 24px 60px;
+      display: flex; justify-content: center; gap: 60px; flex-wrap: wrap;
+      border-bottom: 1px solid rgba(0,0,0,0.06);
+    }
+    .trust-item { display: flex; align-items: center; gap: 10px; }
+    .trust-icon { font-size: 22px; }
+    .trust-text { font-size: 13px; font-weight: 500; color: var(--text-mid); }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">Aram<span>Yatra</span></div>
+  <ul class="nav-links">
+    <li><a href="#destinations">Destinations</a></li>
+    <li><a href="#packages">Packages</a></li>
+    <li><a href="#senior-care">Senior Care</a></li>
+    <li><a href="#testimonials">Stories</a></li>
+  </ul>
+  <a href="#" class="nav-cta">Plan My Trip</a>
+</nav>
+
+<!-- TRUST BAR -->
+<div class="trust-bar" style="margin-top:72px;">
+  <div class="trust-item"><span class="trust-icon">🔒</span><span class="trust-text">Safe &amp; Verified Tours</span></div>
+  <div class="trust-item"><span class="trust-icon">👴</span><span class="trust-text">Senior Friendly</span></div>
+  <div class="trust-item"><span class="trust-icon">💰</span><span class="trust-text">Budget Plans from ₹4,999</span></div>
+  <div class="trust-item"><span class="trust-icon">📞</span><span class="trust-text">24/7 Travel Support</span></div>
+  <div class="trust-item"><span class="trust-icon">🏆</span><span class="trust-text">5000+ Happy Families</span></div>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="dot dot-1"></div>
+  <div class="dot dot-2"></div>
+  <div class="dot dot-3"></div>
+  <div class="dot dot-4"></div>
+
+  <div class="hero-content">
+    <div class="hero-tag">India's Most Trusted Senior Travel Brand</div>
+    <h1>Travel With <em>Aram,</em><br>Explore With Joy</h1>
+    <p class="hero-subtitle">Thoughtfully crafted travel experiences across India — designed for senior citizens and families who want comfort, care, and culture without stretching their budget.</p>
+    <div class="hero-actions">
+      <a href="#destinations" class="btn-primary">Explore Destinations</a>
+      <a href="#packages" class="btn-secondary">View Packages</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat">
+        <div class="stat-num">5000+</div>
+        <div class="stat-label">Happy Travellers</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">50+</div>
+        <div class="stat-label">Destinations</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">₹4,999</div>
+        <div class="stat-label">Starting From</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="hero-img-card">
+      <div class="img-placeholder img-1">
+        <span>🕌</span>
+        <span class="img-label">Rajasthan Splendour</span>
+      </div>
+    </div>
+    <div class="hero-img-card">
+      <div class="img-placeholder img-2">
+        <span>⛱️</span>
+        <span class="img-label">Kerala Backwaters</span>
+      </div>
+    </div>
+    <div class="hero-img-card">
+      <div class="img-placeholder img-3">
+        <span>🏔️</span>
+        <span class="img-label">Himalayan Peace</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY ARAMYATRA -->
+<section class="why-section" id="why">
+  <p class="section-eyebrow">Why AramYatra</p>
+  <h2 class="section-title">Travel that puts<br><em style="color:var(--saffron);">your comfort first</em></h2>
+  <div class="why-grid">
+    <div class="feature-cards">
+      <div class="feature-card">
+        <div class="feature-icon">🚍</div>
+        <div class="feature-text">
+          <h3>Comfortable, Accessible Transport</h3>
+          <p>Air-conditioned, wheelchair-accessible vehicles with trained drivers who understand senior needs.</p>
+        </div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🏨</div>
+        <div class="feature-text">
+          <h3>Carefully Selected Accommodations</h3>
+          <p>Hotels with elevators, grab rails, and ground floor options — all vetted for senior accessibility.</p>
+        </div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🍛</div>
+        <div class="feature-text">
+          <h3>Diet-Friendly Meals</h3>
+          <p>Satvik, low-oil, diabetic-friendly options available. Your health preferences are our priority.</p>
+        </div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">👨‍⚕️</div>
+        <div class="feature-text">
+          <h3>Medical Support On-Call</h3>
+          <p>First-aid equipped companions and local hospital contacts available throughout your journey.</p>
+        </div>
+      </div>
+    </div>
+    <div class="why-image-side">
+      <h3>More than a trip — it's a memory.</h3>
+      <p>AramYatra was founded on a simple belief: every senior deserves to explore the beauty of India safely, comfortably, and without worry. Our tours are slow-paced, joyful, and designed around you.</p>
+    </div>
+  </div>
+</section>
+
+<!-- DESTINATIONS -->
+<section class="destinations" id="destinations">
+  <div class="dest-header">
+    <div>
+      <p class="section-eyebrow">Popular Destinations</p>
+      <h2 class="section-title">Explore Incredible India</h2>
+    </div>
+    <a href="#" class="view-all">View All Destinations →</a>
+  </div>
+  <div class="dest-grid">
+
+    <!-- Card 1 -->
+    <div class="dest-card">
+      <div class="dest-img dest-img-1">
+        🕌
+        <span class="dest-badge">Best Seller</span>
+      </div>
+      <div class="dest-info">
+        <div class="dest-name">Rajasthan</div>
+        <div class="dest-state">✦ Jaipur • Jodhpur • Udaipur</div>
+        <div class="dest-meta">
+          <span class="dest-meta-item">🕐 7 Days</span>
+          <span class="dest-meta-item">👥 Group</span>
+          <span class="dest-meta-item">⭐ 4.9</span>
+        </div>
+        <div class="dest-price">
+          <div><div class="price-from">Starting from</div><span class="price-num">₹12,999</span><span class="price-per"> /person</span></div>
+          <button class="book-btn">Book Now</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="dest-card">
+      <div class="dest-img dest-img-2">
+        🛶
+        <span class="dest-badge">Trending</span>
+      </div>
+      <div class="dest-info">
+        <div class="dest-name">Kerala</div>
+        <div class="dest-state">✦ Munnar • Alleppey • Kovalam</div>
+        <div class="dest-meta">
+          <span class="dest-meta-item">🕐 6 Days</span>
+          <span class="dest-meta-item">👥 Group</span>
+          <span class="dest-meta-item">⭐ 4.8</span>
+        </div>
+        <div class="dest-price">
+          <div><div class="price-from">Starting from</div><span class="price-num">₹10,999</span><span class="price-per"> /person</span></div>
+          <button class="book-btn">Book Now</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="dest-card">
+      <div class="dest-img dest-img-3">
+        🙏
+        <span class="dest-badge">Pilgrimage</span>
+      </div>
+      <div class="dest-info">
+        <div class="dest-name">Char Dham</div>
+        <div class="dest-state">✦ Yamunotri • Gangotri • Kedarnath • Badrinath</div>
+        <div class="dest-meta">
+          <span class="dest-meta-item">🕐 12 Days</span>
+          <span class="dest-meta-item">👥 Group</span>
+          <span class="dest-meta-item">⭐ 4.9</span>
+        </div>
+        <div class="dest-price">
+          <div><div class="price-from">Starting from</div><span class="price-num">₹18,999</span><span class="price-per"> /person</span></div>
+          <button class="book-btn">Book Now</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 4 -->
+    <div class="dest-card">
+      <div class="dest-img dest-img-4">
+        🌅
+        <span class="dest-badge">Budget Pick</span>
+      </div>
+      <div class="dest-info">
+        <div class="dest-name">Varanasi</div>
+        <div class="dest-state">✦ Ghats • Temples • Sarnath</div>
+        <div class="dest-meta">
+          <span class="dest-meta-item">🕐 4 Days</span>
+          <span class="dest-meta-item">👥 Group</span>
+          <span class="dest-meta-item">⭐ 4.7</span>
+        </div>
+        <div class="dest-price">
+          <div><div class="price-from">Starting from</div><span class="price-num">₹4,999</span><span class="price-per"> /person</span></div>
+          <button class="book-btn">Book Now</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 5 -->
+    <div class="dest-card">
+      <div class="dest-img dest-img-5">
+        🗼
+        <span class="dest-badge">Family Fav</span>
+      </div>
+      <div class="dest-info">
+        <div class="dest-name">Agra & Delhi</div>
+        <div class="dest-state">✦ Taj Mahal • Red Fort • Qutub Minar</div>
+        <div class="dest-meta">
+          <span class="dest-meta-item">🕐 5 Days</span>
+          <span class="dest-meta-item">👥 Group</span>
+          <span class="dest-meta-item">⭐ 4.8</span>
+        </div>
+        <div class="dest-price">
+          <div><div class="price-from">Starting from</div><span class="price-num">₹7,499</span><span class="price-per"> /person</span></div>
+          <button class="book-btn">Book Now</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 6 -->
+    <div class="dest-card">
+      <div class="dest-img dest-img-6">
+        🌴
+        <span class="dest-badge">New Route</span>
+      </div>
+      <div class="dest-info">
+        <div class="dest-name">Goa</div>
+        <div class="dest-state">✦ North Goa • South Goa • Old Goa</div>
+        <div class="dest-meta">
+          <span class="dest-meta-item">🕐 5 Days</span>
+          <span class="dest-meta-item">👥 Group</span>
+          <span class="dest-meta-item">⭐ 4.6</span>
+        </div>
+        <div class="dest-price">
+          <div><div class="price-from">Starting from</div><span class="price-num">₹8,999</span><span class="price-per"> /person</span></div>
+          <button class="book-btn">Book Now</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- PACKAGES -->
+<section class="packages" id="packages">
+  <p class="section-eyebrow">Our Plans</p>
+  <h2 class="section-title">Simple, Honest Pricing</h2>
+  <p class="section-desc">No hidden costs, no surprises. Choose a plan that fits your comfort and your budget.</p>
+
+  <div class="pkg-grid">
+
+    <div class="pkg-card">
+      <div class="pkg-icon">🌸</div>
+      <div class="pkg-name">Aram Basic</div>
+      <div class="pkg-desc">Perfect for budget-conscious travellers who want a safe, well-organized trip.</div>
+      <ul class="pkg-features">
+        <li>AC Sleeper Bus / Train Travel</li>
+        <li>3-Star Hotel Accommodation</li>
+        <li>Daily Breakfast Included</li>
+        <li>Group Tour Guide</li>
+        <li>Medical First Aid Kit</li>
+      </ul>
+      <div class="pkg-price-row">
+        <span class="pkg-price">₹4,999</span>
+        <span class="pkg-price-unit">/ person</span>
+      </div>
+      <a href="#" class="pkg-btn">Get Started</a>
+    </div>
+
+    <div class="pkg-card featured">
+      <div class="pkg-popular">MOST POPULAR</div>
+      <div class="pkg-icon">🌺</div>
+      <div class="pkg-name">Aram Comfort</div>
+      <div class="pkg-desc">Our most-loved plan — the perfect balance of comfort, care and value.</div>
+      <ul class="pkg-features">
+        <li>AC Volvo / Flight Options</li>
+        <li>4-Star Hotel Accommodation</li>
+        <li>All Meals (Breakfast + Dinner)</li>
+        <li>Dedicated Senior Companion</li>
+        <li>On-Call Doctor Support</li>
+        <li>Wheelchair Assistance</li>
+      </ul>
+      <div class="pkg-price-row">
+        <span class="pkg-price">₹9,999</span>
+        <span class="pkg-price-unit">/ person</span>
+      </div>
+      <a href="#" class="pkg-btn">Choose Comfort</a>
+    </div>
+
+    <div class="pkg-card">
+      <div class="pkg-icon">🌟</div>
+      <div class="pkg-name">Aram Premium</div>
+      <div class="pkg-desc">Luxury at affordable prices — for those who want to travel in true style.</div>
+      <ul class="pkg-features">
+        <li>Flight + Premium AC Transfer</li>
+        <li>5-Star / Heritage Hotels</li>
+        <li>All Meals + Special Diet</li>
+        <li>Personal Tour Coordinator</li>
+        <li>Physiotherapist Companion</li>
+        <li>Travel Insurance Included</li>
+        <li>Family Custom Itinerary</li>
+      </ul>
+      <div class="pkg-price-row">
+        <span class="pkg-price">₹17,999</span>
+        <span class="pkg-price-unit">/ person</span>
+      </div>
+      <a href="#" class="pkg-btn">Go Premium</a>
+    </div>
+
+  </div>
+</section>
+
+<!-- SENIOR CARE -->
+<section class="senior-care" id="senior-care">
+  <p class="section-eyebrow">Senior First Promise</p>
+  <h2 class="section-title">Built Around<br><em style="color:var(--saffron);">Your Wellbeing</em></h2>
+  <div class="care-grid">
+    <div class="care-items">
+      <div class="care-item">
+        <div class="care-item-icon">🩺</div>
+        <h4>Health Monitoring</h4>
+        <p>BP & sugar checks available throughout the trip</p>
+      </div>
+      <div class="care-item">
+        <div class="care-item-icon">🚑</div>
+        <h4>Emergency Response</h4>
+        <p>Local hospital tie-ups at every destination</p>
+      </div>
+      <div class="care-item">
+        <div class="care-item-icon">🪑</div>
+        <h4>Slow-Pace Itinerary</h4>
+        <p>No rush, no crowds — travel at your own speed</p>
+      </div>
+      <div class="care-item">
+        <div class="care-item-icon">📱</div>
+        <h4>Family Updates</h4>
+        <p>Daily check-in updates shared with your family</p>
+      </div>
+    </div>
+    <div class="care-text-side">
+      <p class="section-desc">At AramYatra, we understand that travelling as a senior or with an elderly family member comes with unique needs. Every detail of our tours is designed to make the journey as comfortable and worry-free as possible.</p>
+      <ul class="care-list">
+        <li>
+          <span class="care-list-icon">♿</span>
+          <div class="care-list-text"><h4>Accessibility-First Planning</h4><p>Every hotel, bus, and attraction is pre-checked for accessibility, elevators, and mobility support.</p></div>
+        </li>
+        <li>
+          <span class="care-list-icon">🧳</span>
+          <div class="care-list-text"><h4>Luggage Handling Included</h4><p>Our staff will carry and manage your bags throughout — from doorstep to hotel room.</p></div>
+        </li>
+        <li>
+          <span class="care-list-icon">🙏</span>
+          <div class="care-list-text"><h4>Pilgrimage Specialists</h4><p>Special darshan passes and VIP puja arrangements at major temples across India.</p></div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials" id="testimonials">
+  <p class="section-eyebrow">Real Stories</p>
+  <h2 class="section-title">Our Travellers Love Us</h2>
+
+  <div class="testi-grid">
+    <div class="testi-card">
+      <div class="stars">★★★★★</div>
+      <div class="testi-quote">"</div>
+      <p class="testi-text">AramYatra gave me the confidence to travel again after my knee surgery. The staff was so caring, the pacing was perfect, and Rajasthan was absolutely breathtaking.</p>
+      <div class="testi-author">
+        <div class="testi-avatar av-1">👴</div>
+        <div><div class="testi-name">Ramesh Sharma, 68</div><div class="testi-location">📍 Lucknow, UP</div></div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="stars">★★★★★</div>
+      <div class="testi-quote">"</div>
+      <p class="testi-text">We went as a family of 11 including my 78-year-old mother. The team handled everything flawlessly. Special diet meals, wheelchair support — nothing was left to chance.</p>
+      <div class="testi-author">
+        <div class="testi-avatar av-2">👩</div>
+        <div><div class="testi-name">Sunita Patel, 52</div><div class="testi-location">📍 Ahmedabad, Gujarat</div></div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="stars">★★★★★</div>
+      <div class="testi-quote">"</div>
+      <p class="testi-text">The Char Dham yatra was a dream come true. At this age, I never thought it was possible. AramYatra made it happen beautifully, safely, and so affordably.</p>
+      <div class="testi-author">
+        <div class="testi-avatar av-3">👴</div>
+        <div><div class="testi-name">Krishnamurti Iyer, 74</div><div class="testi-location">📍 Chennai, Tamil Nadu</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <h2>Your Next Journey Begins Here</h2>
+  <p>Talk to our travel experts for a free consultation. We'll create a personalized itinerary just for you and your family.</p>
+  <div class="cta-buttons">
+    <a href="#" class="cta-white">📞 Call Us Free</a>
+    <a href="#" class="cta-outline">💬 WhatsApp Us</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="logo">Aram<span style="color:var(--teal-light);">Yatra</span></div>
+      <p>Thoughtfully designed travel for senior citizens and families across India. Comfort, care, and culture — all at budget-friendly prices.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Destinations</h4>
+      <ul>
+        <li><a href="#">Rajasthan</a></li>
+        <li><a href="#">Kerala</a></li>
+        <li><a href="#">Char Dham</a></li>
+        <li><a href="#">Varanasi</a></li>
+        <li><a href="#">Himachal</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Our Services</h4>
+      <ul>
+        <li><a href="#">Group Tours</a></li>
+        <li><a href="#">Family Packages</a></li>
+        <li><a href="#">Pilgrimage Tours</a></li>
+        <li><a href="#">Custom Itinerary</a></li>
+        <li><a href="#">Travel Insurance</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Support</h4>
+      <ul>
+        <li><a href="#">Contact Us</a></li>
+        <li><a href="#">FAQs</a></li>
+        <li><a href="#">Cancellation Policy</a></li>
+        <li><a href="#">Terms & Conditions</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 AramYatra. Made with ❤️ for India's senior travellers.</p>
+    <div class="footer-socials">
+      <a href="#" class="social-btn">📘</a>
+      <a href="#" class="social-btn">📸</a>
+      <a href="#" class="social-btn">🐦</a>
+      <a href="#" class="social-btn">▶️</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Smooth scroll reveal on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.dest-card, .testi-card, .care-item, .pkg-card, .feature-card').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(24px)';
+    el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
